@@ -1,0 +1,4 @@
+out/*.wav
+merged/*.wav
+audio/*.WAV
+*.DS_Store*

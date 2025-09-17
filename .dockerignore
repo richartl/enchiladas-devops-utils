@@ -1,0 +1,7 @@
+audio/
+out/
+*.pyc
+__pycache__/
+.git
+.gitignore
+.DS_Store

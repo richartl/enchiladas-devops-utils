@@ -1,0 +1,8 @@
+# Transcripción (recomendado, CPU-friendly)
+faster-whisper==1.0.3
+
+# --- Opcional: motor de respaldo OpenAI Whisper (requiere PyTorch) ---
+# Si quieres fallback, descomenta estas líneas y vuelve a build:
+# openai-whisper
+# torch
+# torchaudio

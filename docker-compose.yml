@@ -1,0 +1,33 @@
+services:
+  rodecaster-split:
+    build: .
+    image: rodecaster-split:latest
+    working_dir: /app
+    # Monta carpetas con tus audios y salidas
+    volumes:
+      - ./split_rodecaster.py:/app/split_rodecaster.py:ro
+      - ./audio:/audio
+      - ./out:/out
+    # ENTRYPOINT ya apunta al script; aquí solo pasas argumentos:
+    command: ["--input", "/audio/podcast_multicanal.wav", "--guest1", "Alex", "--suffix", "1", "--outdir", "/out"]
+
+  stems-concat:
+    build: .
+    image: rodecaster-split:latest
+    working_dir: /app
+    # montamos los WAV ya separados como entrada y una carpeta para salidas
+    volumes:
+      - ./out:/in
+      - ./merged:/out
+      - ./concat_stems.py:/app/concat_stems.py:ro
+    entrypoint: ["python", "/app/concat_stems.py"]
+    command: ["--indir", "/in", "--outdir", "/out", "--out-suffix", "full"]
+
+  stems-transcribe:
+    image: rodecaster-split:latest
+    working_dir: /app
+    volumes:
+      - ./merged:/in
+      - ./transcript:/out
+    entrypoint: ["python", "/app/transcribe_tracks.py"]
+    command: ["--indir","/in","--glob","*_full.wav","--language","es","--vad","--formats","txt,srt,vtt","--outfile","/out/transcript"]
